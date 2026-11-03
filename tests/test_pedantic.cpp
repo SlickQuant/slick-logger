@@ -56,7 +56,8 @@ TEST_F(PedanticTest, LogsDirectAndFormatArgs) {
     const std::string log = read_log();
     EXPECT_NE(log.find("direct 7 2.5 sv"), std::string::npos) << log;
     EXPECT_NE(log.find("args 7 2.5 sv"), std::string::npos) << log;
-#ifdef __SIZEOF_INT128__
+    // libc++'s visit_format_arg wraps __int128 in a handle, which logs as "<handle>".
+#if defined(__SIZEOF_INT128__) && !defined(_LIBCPP_VERSION)
     EXPECT_NE(log.find("int128 -42 42"), std::string::npos) << log;
 #endif
 }
