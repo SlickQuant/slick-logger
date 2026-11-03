@@ -235,7 +235,7 @@ Friends</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock">
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01814">1814</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01823">1823</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 </div><h2 class="groupheader">Member Typedef Documentation</h2>
 <a id="a5b62a1cc1f7a20a05bca895810f6b4f8" name="a5b62a1cc1f7a20a05bca895810f6b4f8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5b62a1cc1f7a20a05bca895810f6b4f8">&#9670;&#160;</a></span>ColorFn</h2>
@@ -260,7 +260,7 @@ Friends</h2></td></tr>
 <p>Maps a level to the escape sequence that opens its color. </p>
 <p>Null for a sink that does not color its output. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01941">1941</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01950">1950</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -289,7 +289,7 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01816">1816</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01825">1825</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -368,7 +368,7 @@ Friends</h2></td></tr>
 <p><a class="el" href="classslick_1_1logger_1_1ISink.html#a886df417f212e66e1f55af342cdd1c01" title="Render one entry into this sink&#39;s reusable buffer.">format_log_entry()</a>, appending the line to <code>out</code> rather than to this sink's buffer - for a sink that batches lines, so a line is rendered where it is going instead of copied there. </p>
 <p>Writer thread only. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l06604">6604</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l06613">6613</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -451,7 +451,7 @@ Friends</h2></td></tr>
 <p>The single implementation of a log line, shared by every text sink. Writer thread only. Reusing the buffer is what keeps a steady-state line free of allocations, so do not hold the view across calls; copy it to keep it.</p>
 <p>The color is resolved from the level the line actually reports, which is why this takes a function rather than a ready-made escape: an entry whose message will not format is reported at ERROR, and that is only known once the message has been attempted, inside here. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l06596">6596</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l06605">6605</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -481,7 +481,7 @@ Friends</h2></td></tr>
 
 <p><a class="el" href="classslick_1_1logger_1_1ISink.html#a2ff62cc083abf3722256a2efebe4d482" title="The entry&#39;s formatted message, and false if it could not be formatted.">formatted_message()</a> as an owned string, for a caller that keeps it. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05911">5911</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05920">5920</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -513,7 +513,7 @@ Friends</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>A view valid until the next call on this sink or the next entry; copy it to keep it</dd></dl>
 <p>While the logger dispatches an entry, its message is formatted once and shared by every sink that asks for it, so N text sinks cost one format. Called outside a dispatch (a sink written to directly), it formats into a buffer this sink reuses. Writer thread only. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05896">5896</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05905">5905</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -540,7 +540,7 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01889">1889</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01898">1898</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -570,7 +570,7 @@ Friends</h2></td></tr>
 <p>Check if this sink is dedicated (logs only its own entries) </p>
 <dl class="section return"><dt>Returns</dt><dd>True if the sink is dedicated, false otherwise </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01858">1858</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01867">1867</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -626,7 +626,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l04908">4908</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l04917">4917</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -666,7 +666,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l04930">4930</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l04939">4939</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -706,7 +706,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l04945">4945</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l04954">4954</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -746,7 +746,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l04950">4950</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l04959">4959</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -786,7 +786,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l04935">4935</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l04944">4944</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -826,7 +826,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l04925">4925</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l04934">4934</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -866,7 +866,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l04940">4940</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l04949">4949</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -893,7 +893,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01825">1825</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01834">1834</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -920,7 +920,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01887">1887</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01896">1896</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -949,7 +949,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
 
 <p>The active pattern, or empty when the sink uses the built-in layout. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l06583">6583</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l06592">6592</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -985,7 +985,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01852">1852</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01861">1861</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1013,7 +1013,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01890">1890</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01899">1899</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1041,7 +1041,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01824">1824</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01833">1833</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1086,7 +1086,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
 <p>The pattern is compiled here and published to the writer thread with a single release store, so logging never blocks on this and the writer never takes a lock to read it. Marking the sink explicitly patterned also stops a later <a class="el" href="classslick_1_1logger_1_1Logger.html#a3558e121fd378184021d58dca939d725" title="Set the line layout for every sink that has no pattern of its own.">Logger::set_pattern()</a> from overwriting a deliberate choice.</p>
 <p>Safe to call while logging is in flight, but not concurrently with itself: it is a configuration call. Each call retains its compiled pattern (a few hundred bytes) for the life of the sink, so a pointer the writer thread has already loaded can never dangle. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l06567">6567</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l06576">6576</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1114,7 +1114,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l06592">6592</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l06601">6601</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1144,7 +1144,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
 
 <p>Change the timestamp rendered by the built-in layout, %+ and q. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l06588">6588</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l06597">6597</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1193,7 +1193,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
 <p>The index_ test is needed for correctness: an unregistered sink has index -1, and -1 means "broadcast to every sink" further down the pipeline.</p>
 <p>Callers that go on to log should pass the same <a class="el" href="classslick_1_1logger_1_1Logger.html" title="Singleton Logger class.">Logger</a> reference they will log through, as the macros do. Resolving <a class="el" href="classslick_1_1logger_1_1Logger.html#a22523580063ab21b3eb7afa74c6944da">Logger::instance()</a> separately for the check and the call costs a second atomic load, and lets a set_instance() landing in between test one logger and write to another. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l04896">4896</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l04905">4905</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1223,7 +1223,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
 
 <p>Convenience overload resolving <a class="el" href="classslick_1_1logger_1_1Logger.html#a22523580063ab21b3eb7afa74c6944da">Logger::instance()</a> itself. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l04903">4903</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l04912">4912</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1279,7 +1279,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01969">1969</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01978">1978</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1304,7 +1304,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02024">2024</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02033">2033</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1328,7 +1328,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01998">1998</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02007">2007</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1352,7 +1352,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02021">2021</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02030">2030</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1376,7 +1376,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02005">2005</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02014">2014</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1400,7 +1400,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01993">1993</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02002">2002</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1424,7 +1424,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02022">2022</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02031">2031</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1448,7 +1448,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02017">2017</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02026">2026</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1472,7 +1472,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02008">2008</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02017">2017</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1496,7 +1496,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01997">1997</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02006">2006</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1520,7 +1520,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01992">1992</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02001">2001</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1544,7 +1544,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02012">2012</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02021">2021</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1568,7 +1568,7 @@ template&lt;typename FormatT , typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02002">2002</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02011">2011</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>

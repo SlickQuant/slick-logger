@@ -191,7 +191,7 @@ Public Attributes</h2></td></tr>
 <p>The string occupancy fields are a small exception: with statistics enabled the writer reads the two ring cursors once per drained batch, not per entry, and compares one of them against its own read cursor. It never looks inside an entry to do it. That is all enabling statistics adds to the logging pipeline, and none of it lands on the producing thread.</p>
 <p>Read it with <a class="el" href="classslick_1_1logger_1_1Logger.html#a9bf93b99dfa45519c5bd9f7c220e16b0" title="The most recent statistics sample.">Logger::stats_snapshot()</a>. A zeroed instance is what a logger with statistics disabled returns. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02658">2658</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02667">2667</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 </div><h2 class="groupheader">Member Data Documentation</h2>
 <a id="a669e2765d302583a628afc63adc08c33" name="a669e2765d302583a628afc63adc08c33"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a669e2765d302583a628afc63adc08c33">&#9670;&#160;</a></span>consumed_per_sec</h2>
@@ -208,7 +208,7 @@ Public Attributes</h2></td></tr>
 <p>Messages per second leaving it. </p>
 <p>Steady state has the two roughly equal; consumed lagging produced is what makes the depth grow. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02697">2697</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02706">2706</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -227,7 +227,7 @@ Public Attributes</h2></td></tr>
 <p>Cumulative entries claimed by the writer thread. </p>
 <p>Always 0 in <a class="el" href="namespaceslick_1_1logger.html#ace5117648e86924f7f8cce849b3cb7d9a4fbad7a22fbf27aea4ecb778c0b7b846">QueueMode::SharedProducer</a>, which has no writer thread of its own. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02679">2679</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02688">2688</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -245,7 +245,7 @@ Public Attributes</h2></td></tr>
 
 <p>Cumulative entries reserved by producers. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02676">2676</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02685">2685</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -264,7 +264,7 @@ Public Attributes</h2></td></tr>
 <p>Entries a producer overwrote before the writer thread could read them, or while it was copying one out (it then discards the copy). </p>
 <p>Always 0 unless the build defines SLICK_LOGGER_ENABLE_LOSS_DETECTION=1, which kLossDetectionEnabled reports. Counted by the process that reads the queue, so a SharedProducer reads 0 here; its collector has the count. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02750">2750</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02759">2759</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -280,7 +280,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02688">2688</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02697">2697</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -298,7 +298,7 @@ Public Attributes</h2></td></tr>
 
 <p>produced - consumed at report time: how far the reader is behind. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02681">2681</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02690">2690</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -317,7 +317,7 @@ Public Attributes</h2></td></tr>
 <p>Peak depth across the reporting interval. </p>
 <p>This is the figure to alert on: entry_queue_depth is a single point sample and will miss a burst that filled the ring and drained again between two reports. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02685">2685</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02694">2694</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -335,7 +335,7 @@ Public Attributes</h2></td></tr>
 
 <p>Mean depth across the reporting interval. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02687">2687</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02696">2696</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -353,7 +353,7 @@ Public Attributes</h2></td></tr>
 
 <p>entry_queue_depth as a percentage of capacity, clamped to 100. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02690">2690</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02699">2699</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -371,7 +371,7 @@ Public Attributes</h2></td></tr>
 
 <p>entry_queue_depth_max as a percentage of capacity, clamped to 100. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02692">2692</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02701">2701</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -390,7 +390,7 @@ Public Attributes</h2></td></tr>
 <p>Measured seconds since the previous sample; 0.0 on the first one. </p>
 <p>Rates below divide by this rather than by the configured interval, so a late wake-up on a loaded machine does not distort them. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02668">2668</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02677">2677</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -408,7 +408,7 @@ Public Attributes</h2></td></tr>
 
 <p>Messages per second entering the queue: the log throughput figure. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02694">2694</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02703">2703</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -427,7 +427,7 @@ Public Attributes</h2></td></tr>
 <p>How many oversampling ticks fed the _max and _mean figures below. </p>
 <p>Exposes the fidelity behind them: a low count means the peak may have been missed. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02671">2671</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02680">2680</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -443,7 +443,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02717">2717</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02726">2726</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -459,7 +459,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02735">2735</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02744">2744</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -478,7 +478,7 @@ Public Attributes</h2></td></tr>
 <p>Cumulative bytes reserved in the string ring. </p>
 <p>Counts ring footprint, so each string is included rounded up to <a class="el" href="structslick_1_1logger_1_1LogConfig.html#aa00b25182412c180c3a8a264d5e28f3b" title="Minimum bytes one string ring reservation consumes; every stored string is rounded up to a multiple o...">LogConfig::string_items_per_slot</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02734">2734</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02743">2743</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -497,7 +497,7 @@ Public Attributes</h2></td></tr>
 <p>Bytes between the oldest string the writer thread still needs and the producers' write cursor, which is the in-flight span of the string ring. </p>
 <p>The logger never calls read() on the string ring, so there is no read cursor to subtract. Computed instead as write_cursor - frontier, where the frontier is the position the writer publishes once it has provably drained past every string below it (see stats_string_frontier_ for the cursor-pair rule behind that). Entry contents are never read to derive it. Only meaningful when string_pct_valid. Like string_bytes_written, it measures ring footprint, including each string's rounding to string_items_per_slot. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02711">2711</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02720">2720</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -516,7 +516,7 @@ Public Attributes</h2></td></tr>
 <p>Peak in-flight span across the reporting interval. </p>
 <p>Like entry_queue_depth_max, this is the figure to alert on: a burst that backs the string ring up and drains again between two reports is invisible to string_inflight_bytes, which is a single point sample. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02716">2716</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02725">2725</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -535,7 +535,7 @@ Public Attributes</h2></td></tr>
 <p>Structurally always 0: slick-queue counts losses inside read(), and the logger never calls read() on the string ring, since strings are reached by pointer. </p>
 <p>Present so the CSV schema stays symmetric and self-describing. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02754">2754</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02763">2763</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -553,7 +553,7 @@ Public Attributes</h2></td></tr>
 
 <p>string_inflight_bytes as a percentage of capacity, clamped to 100. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02719">2719</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02728">2728</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -571,7 +571,7 @@ Public Attributes</h2></td></tr>
 
 <p>string_inflight_bytes_max as a percentage of capacity, clamped to 100. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02721">2721</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02730">2730</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -590,7 +590,7 @@ Public Attributes</h2></td></tr>
 <p>False only when there is no string ring to measure at all, because the logger is not running or was built with a zero-capacity ring. </p>
 <p>Then string_inflight_bytes and string_pct carry the previous sample's values rather than a misleading zero. Whenever a ring exists a measurement is always available: the frontier is seeded at start(), so there is always a floor to measure from, and a fully drained queue reports a valid zero. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02728">2728</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02737">2737</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -609,7 +609,7 @@ Public Attributes</h2></td></tr>
 <p>Bytes written this interval as a percentage of capacity: how much of the ring was recycled. </p>
 <p>This is a rate, not an occupancy: 100 means the ring turned over exactly once during the interval. string_pct is the occupancy. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02739">2739</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02748">2748</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -627,7 +627,7 @@ Public Attributes</h2></td></tr>
 
 <p>The same figure expressed as whole ring wraps per second. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02741">2741</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02750">2750</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -646,7 +646,7 @@ Public Attributes</h2></td></tr>
 <p>Rings allocated this run, at most max_thread_rings. </p>
 <p>An exited thread hands its ring on, so this follows the peak number of logging threads, not every thread that ever logged. 0 with thread rings off. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02761">2761</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02770">2770</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -665,7 +665,7 @@ Public Attributes</h2></td></tr>
 <p>Time of the sample, in nanoseconds since the epoch. </p>
 <p>Read from the logger's timestamper (system_clock by default), the same clock as <a class="el" href="structslick_1_1logger_1_1LogEntry.html#ae23c652ec5f890e7919253d422f4ba87">LogEntry::timestamp</a>, so it lines up with the log itself. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02664">2664</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02673">2673</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
