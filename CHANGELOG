@@ -1,3 +1,7 @@
+# Unreleased
+- **Fixes**
+  - The header compiles without warnings under `-Wall -Wextra -Wpedantic`. GCC flagged a commented-out macro ending in `\` (`-Wcomment`) and the `__int128` type name (`-Wpedantic`). Clang flagged the header's `StringRef{ptr, len}` initializers (`-Wmissing-braces`). A new test builds with those flags plus `-Werror`, so a header warning fails the build
+
 # v2.4.0 - 10-28-2026
 Each logging thread now writes into a ring of its own, in one process and across processes, so threads no longer contend for the shared rings. The writer thread has less to do per line, since an encoded sink skips formatting and the text file sinks now batch their writes. A TSC timestamper makes stamping cheaper too. Code that calls `LOG_*` needs no changes and the default output is the same, but every process on a shared-memory segment must run 2.4.0.
 

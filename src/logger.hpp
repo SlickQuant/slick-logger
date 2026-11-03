@@ -1318,6 +1318,14 @@ inline BinaryView as_binary(const R& range) noexcept {
 #  endif
 #endif
 
+#ifdef __SIZEOF_INT128__
+namespace detail {
+// __int128 is a GCC/Clang extension. Use these aliases: __extension__ keeps -Wpedantic quiet.
+__extension__ typedef __int128 int128_t;
+__extension__ typedef unsigned __int128 uint128_t;
+} // namespace detail
+#endif
+
 // True for the target's 128-bit binary floating point types, and false (rather
 // than ill-formed) wherever they do not exist. Keeping the preprocessor here
 // instead of inside the if-constexpr chain matters: an ill-formed condition
@@ -1404,7 +1412,8 @@ struct StringRef {
     // Deliberately left as an aggregate with no user-provided constructors:
     // LogArgument stores a StringRef inside a union, and any non-trivial default
     // constructor here would delete that union's (and therefore LogEntry's)
-    // default constructor. Build one with braces, e.g. StringRef{"text"}.
+    // default constructor. Build one with braces, e.g. StringRef{{"text"}, 4}: the
+    // inner braces are the union, which clang's -Wmissing-braces wants spelled out.
 };
 
 struct LogArgument {
@@ -2867,7 +2876,7 @@ inline bool cycle_counter_is_steady() noexcept {
 /// small: a counter delta after an idle hour times a 32.32 rate overflows 64 bits.
 inline uint64_t mul_shift_32(uint64_t a, uint64_t b) noexcept {
 #if defined(__SIZEOF_INT128__)
-    return static_cast<uint64_t>((static_cast<unsigned __int128>(a) * b) >> 32);
+    return static_cast<uint64_t>((static_cast<uint128_t>(a) * b) >> 32);
 #elif defined(_MSC_VER) && defined(_M_X64)
     uint64_t high;
     const uint64_t low = _umul128(a, b, &high);
@@ -7488,7 +7497,7 @@ inline bool EncodedLogReader::read_entry() {
             return fail("an unknown text " + std::to_string(id) + " at offset " + std::to_string(consumed_ - 4));
         }
         const std::string& text = texts_[id - 1];
-        ref = StringRef{text.c_str(), static_cast<uint32_t>(text.size())};
+        ref = StringRef{{text.c_str()}, static_cast<uint32_t>(text.size())};
         return true;
     };
 
@@ -7571,7 +7580,7 @@ inline bool EncodedLogReader::read_entry() {
     }
     for (size_t i = 0; i < pending_count; ++i) {
         const pending& p = pendings[i];
-        const StringRef ref{strings_.data() + p.offset, p.size};
+        const StringRef ref{{strings_.data() + p.offset}, p.size};
         if (p.target == -2) {
             e.format = ref;
         } else if (p.target == -1) {
@@ -9131,10 +9140,6 @@ inline void Logger::log_to_sink_with_static_location(int sink_index, LogLevel le
                     std::forward<Args>(args)...);
 }
 
-// #define IS_STRING_LITERAL(x) ([&]<class T = char>() { \
-//     return std::is_same_v<decltype(x), T const (&)[sizeof(x)]> && \
-//     requires { std::type_identity_t<T[sizeof(x) + 1]>{x}; }; }())
-
 #define IS_STRING_LITERAL(x) ([&]<class U = char>() { \
     return std::is_same_v<decltype(x), U const (&)[sizeof(x)]>; }()) 
 
@@ -9195,7 +9200,7 @@ inline void Logger::log_at_location(int sink_index, LogLevel level, const char* 
         // A length of 0 is unknown: measured here only when copying, else by the writer.
         file = (copy_file_name || use_offsets)
             ? store_string_in_queue(file_length ? std::string_view{file_name, file_length} : std::string_view{file_name})
-            : StringRef{file_name, file_length};
+            : StringRef{{file_name}, file_length};
         flags |= kEntryHasSourceLocation;
     } else {
         line = 0;
@@ -9206,7 +9211,7 @@ inline void Logger::log_at_location(int sink_index, LogLevel level, const char* 
         if (use_offsets) {
             format_ref = store_string_in_queue(std::string_view{format, format_length});
         } else {
-            format_ref = StringRef{format, format_length};  // String literal: safe to store the pointer
+            format_ref = StringRef{{format}, format_length};  // String literal: safe to store the pointer
             flags |= kEntryStaticFormat;
         }
     }
@@ -9326,7 +9331,7 @@ SLICK_LOGGER_FORCE_INLINE bool Logger::log_to_thread_ring(int sink_index, LogLev
             string_bytes += stage_bytes(file, file_name, file_length ? file_length : std::strlen(file_name), true);
             copy_file = true;
         } else {
-            file = StringRef{file_name, file_length}; // a length of 0 is unknown: the writer measures it
+            file = StringRef{{file_name}, file_length}; // a length of 0 is unknown: the writer measures it
         }
         flags |= kEntryHasSourceLocation;
     } else {
@@ -9334,7 +9339,7 @@ SLICK_LOGGER_FORCE_INLINE bool Logger::log_to_thread_ring(int sink_index, LogLev
     }
     StringRef format_ref;
     if constexpr (IS_STRING_LITERAL(format)) {
-        format_ref = StringRef{format, static_cast<uint32_t>(sizeof(format) - 1)};
+        format_ref = StringRef{{format}, static_cast<uint32_t>(sizeof(format) - 1)};
         flags |= kEntryStaticFormat;
     } else {
         static_assert(std::is_convertible_v<FormatT, std::string_view>,
@@ -9678,7 +9683,7 @@ inline size_t Logger::stage_bytes(StringRef& ref, const char* data, size_t size,
     // Same rules as store_bytes_in_queue(): truncated, and empty points at a literal.
     const uint32_t length = static_cast<uint32_t>(std::min<size_t>(size, kMaxPayloadBytes));
     if (length == 0) {
-        ref = StringRef{"", 0};
+        ref = StringRef{{""}, 0};
         return 0;
     }
     ref.ptr = data;
@@ -9847,7 +9852,7 @@ inline StringRef Logger::store_bytes_in_queue(const char* data, size_t size, boo
         // Nothing to copy, and a length of 0 sends view_string_ref() scanning for
         // the NUL, which a lapping producer can overwrite in a ring slot. A
         // literal's NUL cannot be overwritten.
-        return StringRef{"", 0};
+        return StringRef{{""}, 0};
     }
     // slick-queue rejects a zero-size reservation, so in shared mode an empty
     // unterminated payload still claims one byte. That keeps the invariant the
@@ -9916,9 +9921,9 @@ inline uint8_t Logger::unpack_format_args(LogArgument* out, std::format_args fa,
                 // constructible, so store a placeholder instead.
                 put(out[arg_idx], std::string_view{"<handle>"});
 #ifdef __SIZEOF_INT128__
-            } else if constexpr (std::is_same_v<DT, __int128>) {
+            } else if constexpr (std::is_same_v<DT, detail::int128_t>) {
                 put(out[arg_idx], static_cast<long long>(v));
-            } else if constexpr (std::is_same_v<DT, unsigned __int128>) {
+            } else if constexpr (std::is_same_v<DT, detail::uint128_t>) {
                 put(out[arg_idx], static_cast<unsigned long long>(v));
 #endif
             } else if constexpr (is_float128_v<DT>) {

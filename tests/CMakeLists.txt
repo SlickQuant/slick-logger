@@ -86,6 +86,14 @@ if(BUILD_SLICK_LOGGER_TESTING)
     target_link_libraries(slick_logger_queue_traits_tests slick::logger GTest::gtest_main)
     add_test(NAME slick_logger_queue_traits_tests COMMAND slick_logger_queue_traits_tests)
 
+    # Fails the build if the header warns under strict flags in user code.
+    add_executable(slick_logger_pedantic_tests test_pedantic.cpp)
+    target_link_libraries(slick_logger_pedantic_tests slick::logger GTest::gtest_main)
+    if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang" AND NOT MSVC)
+        target_compile_options(slick_logger_pedantic_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    endif()
+    add_test(NAME slick_logger_pedantic_tests COMMAND slick_logger_pedantic_tests)
+
     # --- Shared-library integration test ---
     # Build a minimal plugin as a real shared library (.dll/.so), then load it
     # at runtime to verify LOG_* calls inside the plugin are routed to the host
