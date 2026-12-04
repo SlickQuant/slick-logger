@@ -1,8 +1,9 @@
-# v2.4.1 - 12-03-2026
-The header compiles without warnings on GCC and Clang under `-Wall -Wextra -Wpedantic`, and slick-queue 2.5.0 is now the minimum. Nothing else changes, and a 2.4.1 process can share a segment with a 2.4.0 one.
+# v2.4.1 - 12-04-2026
+The header compiles without warnings on GCC and Clang under `-Wall -Wextra -Wpedantic`, and a custom type passed in a pre-built `std::format_args` now ends up formatted instead of `<handle>`. slick-queue 2.5.0 is now the minimum, and a 2.4.1 process can share a segment with a 2.4.0 one.
 
 - **Fixes**
   - GCC flagged a commented-out macro ending in `\` (`-Wcomment`) and the `__int128` type name (`-Wpedantic`); Clang flagged the header's `StringRef{ptr, len}` initializers (`-Wmissing-braces`). A new test builds with `-Wall -Wextra -Wpedantic -Werror`, so a header warning fails the build
+  - A custom type in a pre-built `std::format_args` was logged as `<handle>`, and so was `__int128` under libc++ and newer libstdc++, which pass it as a handle. Both are formatted on the calling thread now, as `{}` would
 - **slick-queue 2.5.0 is now the minimum**, up from 2.3.0. `find_package`, the tag `FetchContent` pulls, and the installed package's `find_dependency` all require it, so an older slick-queue fails at configure time
 
 # v2.4.0 - 10-28-2026

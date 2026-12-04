@@ -1326,6 +1326,13 @@ __extension__ typedef unsigned __int128 uint128_t;
 } // namespace detail
 #endif
 
+namespace detail {
+/// Rendered text of the std::format_args arguments that arrive as a handle, one slot per
+/// argument. Allocated on first use, owned by the caller so the views it yields outlive the
+/// unpack.
+using rendered_format_args = std::unique_ptr<std::string[]>;
+} // namespace detail
+
 // True for the target's 128-bit binary floating point types, and false (rather
 // than ill-formed) wherever they do not exist. Keeping the preprocessor here
 // instead of inside the if-constexpr chain matters: an ill-formed condition
@@ -4532,9 +4539,11 @@ private:
                      uint32_t line, int sink_index, LogLevel level, uint8_t flags, uint8_t arg_count,
                      const LogArgument* args, size_t arg_bytes) const noexcept;
     /// Unpack @p fa into @p out (room for SLICK_LOGGER_MAX_ARGS) through
-    /// @p put(LogArgument&, value). Returns the argument count.
+    /// @p put(LogArgument&, value). Returns the argument count. Handle arguments are
+    /// rendered into @p rendered, which must outlive every view put() keeps.
     template<typename Put>
-    static uint8_t unpack_format_args(LogArgument* out, std::format_args fa, Put&& put);
+    static uint8_t unpack_format_args(LogArgument* out, std::format_args fa, detail::rendered_format_args& rendered,
+                                      Put&& put);
 
     /// Drop every sink, resetting each one's index so handles the caller kept
     /// cannot address a slot a later add_sink() reuses. Shared by clear_sinks()
@@ -9356,9 +9365,10 @@ SLICK_LOGGER_FORCE_INLINE bool Logger::log_to_thread_ring(int sink_index, LogLev
         mark_shared_strings(*ring, ring->written() + ring->capacity());
     }
     std::array<LogArgument, kMaxArgCount> staged_args;
+    [[maybe_unused]] detail::rendered_format_args rendered; // staged views into it live until place_strings()
     uint8_t arg_count = 0;
     if constexpr (is_single_format_args_v<Args...>) {
-        arg_count = unpack_format_args(staged_args.data(), std::get<0>(std::forward_as_tuple(args...)),
+        arg_count = unpack_format_args(staged_args.data(), std::get<0>(std::forward_as_tuple(args...)), rendered,
                                        [&](LogArgument& arg, auto&& value) {
                                            string_bytes += stage_argument(arg, std::forward<decltype(value)>(value));
                                        });
@@ -9901,13 +9911,37 @@ inline StringRef Logger::store_binary_in_queue(BinaryView payload) {
 }
 
 inline uint8_t Logger::enqueue_format_args(LogArgument* out, std::format_args fa) {
-    return unpack_format_args(out, fa, [this](LogArgument& arg, auto&& value) {
+    detail::rendered_format_args rendered; // enqueue_argument() copies each string at once
+    return unpack_format_args(out, fa, rendered, [this](LogArgument& arg, auto&& value) {
         enqueue_argument(arg, std::forward<decltype(value)>(value));
     });
 }
 
+namespace detail {
+/// Render argument @p index of @p fa the way "{index}" would print it, for arguments that
+/// arrive as a handle: a custom type, or __int128 under libc++ and newer libstdc++. Their
+/// formatter needs a format_context, which only the library can build.
+SLICK_LOGGER_NOINLINE inline std::string_view render_format_arg(rendered_format_args& rendered, std::format_args fa,
+                                                               size_t index) noexcept {
+    try {
+        if (!rendered) {
+            rendered = std::make_unique<std::string[]>(SLICK_LOGGER_MAX_ARGS);
+        }
+        std::string& text = rendered[index];
+        char spec[24] = {'{'};
+        char* end = std::to_chars(spec + 1, spec + sizeof(spec) - 1, index).ptr;
+        *end++ = '}';
+        std::vformat_to(std::back_inserter(text), std::string_view(spec, static_cast<size_t>(end - spec)), fa);
+        return text;
+    } catch (...) {
+        return "<handle>"; // a throwing formatter must not fail the log call
+    }
+}
+} // namespace detail
+
 template<typename Put>
-inline uint8_t Logger::unpack_format_args(LogArgument* out, std::format_args fa, Put&& put) {
+inline uint8_t Logger::unpack_format_args(LogArgument* out, std::format_args fa,
+                                          detail::rendered_format_args& rendered, Put&& put) {
     size_t arg_idx = 0;
     while (arg_idx < SLICK_LOGGER_MAX_ARGS) {
         auto arg = fa.get(arg_idx);
@@ -9917,9 +9951,7 @@ inline uint8_t Logger::unpack_format_args(LogArgument* out, std::format_args fa,
             if constexpr (std::is_same_v<DT, std::monostate>) {
                 is_monostate = true;
             } else if constexpr (std::is_same_v<DT, typename std::basic_format_arg<std::format_context>::handle>) {
-                // Custom type via handle: std::format_context is not publicly
-                // constructible, so store a placeholder instead.
-                put(out[arg_idx], std::string_view{"<handle>"});
+                put(out[arg_idx], detail::render_format_arg(rendered, fa, arg_idx));
 #ifdef __SIZEOF_INT128__
             } else if constexpr (std::is_same_v<DT, detail::int128_t>) {
                 put(out[arg_idx], static_cast<long long>(v));

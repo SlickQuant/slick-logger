@@ -7,6 +7,7 @@
 #include <cstring>
 #include <limits>
 #include <random>
+#include <stdexcept>
 #include <thread>
 #include <filesystem>
 #include <fstream>
@@ -30,6 +31,7 @@ protected:
         std::filesystem::remove("test_json.log");
         std::filesystem::remove("test_format_error.log");
         std::filesystem::remove("test_long_double.log");
+        std::filesystem::remove("test_format_args_handle.log");
         std::filesystem::remove("test_no_args.log");
         std::filesystem::remove("test_mixed.log");
         std::filesystem::remove("test_char_array.log");
@@ -947,6 +949,51 @@ TEST_F(SlickLoggerTest, LongDoubleArgumentsAreLogged) {
     const std::string contents((std::istreambuf_iterator<char>(log_file)), std::istreambuf_iterator<char>());
     EXPECT_NE(contents.find("long double 2.5 and 3.142"), std::string::npos) << contents;
     EXPECT_NE(contents.find("format_args 0.75"), std::string::npos) << contents;
+}
+
+namespace {
+// Formatted only through std::formatter, so std::format_args carries them as handles.
+struct HandlePoint { int x; int y; };
+struct HandleThrows {};
+} // namespace
+
+template<>
+struct std::formatter<HandlePoint> : std::formatter<std::string_view> {
+    auto format(const HandlePoint& p, std::format_context& ctx) const {
+        return std::format_to(ctx.out(), "HandlePoint(x={}, y={}) past any SSO buffer", p.x, p.y);
+    }
+};
+
+template<>
+struct std::formatter<HandleThrows> : std::formatter<std::string_view> {
+    auto format(const HandleThrows&, std::format_context&) const -> std::format_context::iterator {
+        throw std::runtime_error("formatter failed");
+    }
+};
+
+// A handle in std::format_args used to log as "<handle>". It is rendered on the calling
+// thread now, on the thread-ring path (which stages the text before copying it) and the
+// shared one. A formatter that throws still gets the placeholder.
+TEST_F(SlickLoggerTest, FormatArgsHandleIsRendered) {
+    for (const bool thread_rings : {true, false}) {
+        std::filesystem::remove("test_format_args_handle.log");
+        slick::logger::LogConfig config;
+        config.sinks.push_back(std::make_shared<slick::logger::FileSink>("test_format_args_handle.log"));
+        config.thread_rings = thread_rings;
+        slick::logger::Logger::instance().init(config);
+
+        HandlePoint point{3, -4};
+        HandleThrows bad;
+        int n = 5;
+        LOG_INFO("handle {} {} {}", std::make_format_args(point, n, bad));
+        slick::logger::Logger::instance().shutdown();
+        slick::logger::Logger::instance().reset();
+
+        std::ifstream log_file("test_format_args_handle.log");
+        const std::string contents((std::istreambuf_iterator<char>(log_file)), std::istreambuf_iterator<char>());
+        EXPECT_NE(contents.find("handle HandlePoint(x=3, y=-4) past any SSO buffer 5 <handle>"), std::string::npos)
+            << "thread_rings=" << thread_rings << "\n" << contents;
+    }
 }
 
 TEST_F(SlickLoggerTest, FormatArgsConstCharBridgeLogging) {

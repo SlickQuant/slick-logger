@@ -121,9 +121,9 @@ LOG_DEBUG("x={} y={}", std::make_format_args(x, y));
 
     `std::make_format_args` requires all arguments to be lvalues. Pass temporary values through a named variable.
 
-!!! warning "Limitation"
+!!! note "Custom types"
 
-    Types that need their own `std::formatter` specialization (stored as `handle` inside `std::format_args`) are not supported this way and are logged as `<handle>`. Use the normal variadic log call for them.
+    A type with its own `std::formatter` specialization reaches the logger inside `std::format_args` as a `handle`, and so does `__int128` under libc++ and newer libstdc++. The logger formats it on the calling thread as `{}` would and stores the text, so width and alignment from the log format still apply but a type-specific spec doesn't. If the formatter throws, the argument is logged as `<handle>`.
 
 ## Log Pattern Formatting
 

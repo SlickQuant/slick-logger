@@ -26,8 +26,8 @@ Most of these are deliberate design choices.
   array, has the same type and is treated the same way, so changing or destroying it before the
   writer thread consumes the entry corrupts the output. Pass `std::string_view{member}` instead.
   See [Formatting](formatting.md#string-formatting-with-stdformat).
-- A pre-built `std::format_args` cannot carry types that need their own `std::formatter`
-  specialization: those are logged as `<handle>`. Use the variadic call for them. See
+- A pre-built `std::format_args` formats a type with its own `std::formatter` on the
+  calling thread, as `{}` would, so only width and alignment apply to it later. See
   [Passing std::format_args](formatting.md#passing-stdformat_args).
 
 ## Fixed limits
