@@ -20,7 +20,7 @@ var searchData=
   ['is_5ffloat128_5fv_17',['is_float128_v',['../namespaceslick_1_1logger.html#a5f11961209aaaa4bdfbf3dea62b56208',1,'slick::logger']]],
   ['is_5fsingle_5fformat_5fargs_5fv_18',['is_single_format_args_v',['../namespaceslick_1_1logger.html#a0d0194304effba15361396ec57a510bf',1,'slick::logger']]],
   ['is_5fstring_5fliteral_19',['IS_STRING_LITERAL',['../logger_8hpp.html#a03a845ce31ed480a45de26aeb94a8617',1,'logger.hpp']]],
-  ['isink_20',['isink',['../classslick_1_1logger_1_1ISink.html#aae47de9e02f358e7c63cf22bafe56255',1,'slick::logger::ISink::ISink()'],['../classslick_1_1logger_1_1ISink.html',1,'slick::logger::ISink']]],
+  ['isink_20',['ISink',['../classslick_1_1logger_1_1ISink.html',1,'slick::logger::ISink'],['../classslick_1_1logger_1_1ISink.html#aae47de9e02f358e7c63cf22bafe56255',1,'slick::logger::ISink::ISink()']]],
   ['iso8601_21',['ISO8601',['../classslick_1_1logger_1_1TimestampFormatter.html#ab998487251a066b5d9517ed64ba68972a35b6786739efcdc5a74ab1dca29d3b6b',1,'slick::logger::TimestampFormatter']]],
   ['itimestamper_22',['ITimestamper',['../classslick_1_1logger_1_1ITimestamper.html',1,'slick::logger']]]
 ];

@@ -1288,7 +1288,7 @@
 <ul>
 <li>A C++20 compiler with <code>std::format</code> support (GCC 11+, Clang 14+, MSVC 19.29+)</li>
 <li>CMake 3.20 or higher (for building examples/tests)</li>
-<li>slick-queue 2.3.0 or newer. The string ring uses its <code>items_per_slot</code> constructor, and multi-process logging relies on its shared-memory support, including the 2.3.0 guarantee that a queue never unlinks its segment when destroyed. The installed CMake package requires this version through <code>find_dependency</code>, so an older slick-queue fails at configure time</li>
+<li>slick-queue 2.5.0 or newer. The string ring uses its <code>items_per_slot</code> constructor, and multi-process logging relies on its shared-memory support, including the 2.3.0 guarantee that a queue never unlinks its segment when destroyed. The installed CMake package requires 2.5.0 through <code>find_dependency</code>, so an older slick-queue fails at configure time</li>
 <li>An internet connection to download the slick-queue header when it is not already installed</li>
 </ul>
 <h2 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h2>

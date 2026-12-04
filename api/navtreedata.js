@@ -61,9 +61,9 @@ var NAVTREEINDEX =
 [
 "annotated.html",
 "classslick_1_1logger_1_1Logger.html#a49385625fc216c5c2ab395f4f662c022",
-"logger_8hpp.html#ace5117648e86924f7f8cce849b3cb7d9",
-"structslick_1_1logger_1_1LogStats.html#a80d723ba1963f1899101be7ca2ef669f"
+"namespaceslick_1_1logger.html#a6a34b78ec86e2c0904131f4e67b8fd90"
 ];
 
-var SYNCONMSG = 'click to disable panel synchronisation';
-var SYNCOFFMSG = 'click to enable panel synchronisation';
+var SYNCONMSG = 'click to disable panel synchronization';
+var SYNCOFFMSG = 'click to enable panel synchronization';
+var LISTOFALLMEMBERS = 'List of all members';

@@ -1,9 +1,9 @@
 <map id="slick::logger::PatternFormatter::Context" name="slick::logger::PatternFormatter::Context">
-<area shape="rect" id="Node000001" title="Everything a pattern can render that does not live in the LogEntry." alt="" coords="65,456,275,536"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="26,202,143,267"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,267,113,342,142,431,145,440,140,442,137,433,108,344,89,268"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,164,85"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="87,99,87,202,82,202,82,99"/>
-<area shape="rect" id="Node000004" href="$classslick_1_1logger_1_1TimestampFormatter.html" title="Class to format timestamps in various formats." alt="" coords="168,135,345,335"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="256,336,247,385,230,433,224,444,219,441,225,431,242,384,251,335"/>
+<area shape="rect" id="Node000001" title="Everything a pattern can render that does not live in the LogEntry." alt="" coords="84,530,292,619"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="26,220,140,292"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="78,289,77,337,77,391,86,450,106,504,114,517,108,517,101,507,81,451,72,392,71,336,77,294"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,160,95"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="83,107,85,220,80,220,82,112"/>
+<area shape="rect" id="Node000004" href="$classslick_1_1logger_1_1TimestampFormatter.html" title="Class to format timestamps in various formats." alt="" coords="163,144,338,367"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="233,365,207,506,205,515,200,512,201,505,229,368"/>
 </map>

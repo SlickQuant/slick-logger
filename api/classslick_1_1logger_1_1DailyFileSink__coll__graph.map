@@ -1,54 +1,54 @@
 <map id="slick::logger::DailyFileSink" name="slick::logger::DailyFileSink">
-<area shape="rect" id="Node000001" title=" " alt="" coords="222,1795,447,2060"/>
-<area shape="rect" id="Node000002" href="$classslick_1_1logger_1_1FileSink.html" title=" " alt="" coords="259,1607,411,1732"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="337,1746,337,1795,332,1795,332,1746"/>
-<area shape="rect" id="Node000003" href="$classslick_1_1logger_1_1FileSinkBase.html" title="Shared file&#45;stream plumbing for sinks that write to a file." alt="" coords="296,1252,483,1557"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="358,1571,350,1607,345,1606,352,1570"/>
-<area shape="rect" id="Node000004" href="$classslick_1_1logger_1_1ISink.html" title=" " alt="" coords="747,824,923,1189"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="738,1097,484,1322,481,1318,734,1093"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="334,578,413,643"/>
-<area shape="poly" id="edge29_Node000001_Node000005" title=" " alt="" coords="336,645,298,679,257,721,218,771,188,825,171,873,166,912,169,1005,169,1671,173,1705,182,1738,197,1769,215,1799,210,1802,192,1772,177,1739,168,1706,164,1671,164,1005,161,912,166,872,183,823,214,768,253,718,295,675,332,641"/>
-<area shape="poly" id="edge27_Node000003_Node000005" title=" " alt="" coords="377,643,389,1235,383,1235,371,644"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="383,643,408,730,423,771,439,798,452,808,465,813,497,822,621,883,733,945,731,949,618,888,495,826,464,818,450,813,435,802,419,774,403,732,378,644"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="299,301,429,381"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="368,394,375,578,370,578,363,395"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="1061,578,1235,643"/>
-<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="1144,644,1122,719,1104,762,1081,802,1049,841,1013,878,938,940,935,936,1010,874,1045,838,1076,798,1099,759,1117,717,1139,643"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="932,308,1057,373"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="986,387,983,437,988,462,998,485,1009,495,1021,499,1035,501,1051,508,1091,542,1124,576,1120,580,1087,545,1048,513,1033,506,1019,504,1006,500,994,488,983,464,978,437,981,387"/>
-<area shape="rect" id="Node000015" title=" " alt="" coords="1439,571,1681,651"/>
-<area shape="poly" id="edge18_Node000015_Node000008" title=" " alt="" coords="1063,378,1172,433,1235,460,1299,484,1333,492,1360,494,1388,498,1421,508,1472,536,1517,568,1513,572,1469,540,1419,513,1387,503,1360,500,1332,497,1298,489,1233,465,1170,438,1061,382"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="517,120,539,185"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="540,155,642,191,788,246,918,301,916,306,786,250,640,196,539,160"/>
-<area shape="rect" id="Node000013" title=" " alt="" coords="453,308,603,373"/>
-<area shape="poly" id="edge14_Node000013_Node000009" title=" " alt="" coords="531,185,531,291,525,291,525,185"/>
-<area shape="rect" id="Node000017" title=" " alt="" coords="133,308,254,373"/>
-<area shape="poly" id="edge21_Node000017_Node000009" title=" " alt="" coords="517,159,419,189,352,216,288,250,259,273,233,298,229,294,255,269,285,246,350,211,417,184,515,154"/>
-<area shape="rect" id="Node000010" href="$classslick_1_1logger_1_1TimestampFormatter.html" title="Class to format timestamps in various formats." alt="" coords="859,511,1037,711"/>
-<area shape="poly" id="edge9_Node000004_Node000010" title=" " alt="" coords="922,711,894,809,889,807,917,710"/>
-<area shape="rect" id="Node000011" title=" " alt="" coords="636,301,775,381"/>
-<area shape="poly" id="edge10_Node000004_Node000011" title=" " alt="" coords="706,381,704,527,710,618,724,710,752,808,746,809,719,711,705,619,699,527,700,381"/>
-<area shape="rect" id="Node000012" title=" " alt="" coords="497,571,660,651"/>
-<area shape="poly" id="edge12_Node000012_Node000011" title=" " alt="" coords="689,382,606,557,602,555,685,380"/>
-<area shape="poly" id="edge11_Node000004_Node000012" title=" " alt="" coords="573,651,569,685,568,723,573,762,585,799,614,845,651,885,692,920,734,949,731,954,689,924,647,889,610,848,580,801,568,763,563,723,564,684,568,651"/>
-<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="490,386,474,409,462,434,457,460,461,486,473,509,489,531,526,568,523,572,485,535,469,512,456,488,451,460,457,432,469,406,485,383"/>
-<area shape="rect" id="Node000014" href="$classslick_1_1logger_1_1PatternFormatter.html" title="A log line layout, compiled once from an spdlog&#45;style pattern string." alt="" coords="1259,248,1469,433"/>
-<area shape="poly" id="edge15_Node000004_Node000014" title=" " alt="" coords="1328,434,1300,511,1288,557,1282,597,1275,669,1269,702,1257,735,1237,768,1206,802,1191,812,1178,817,1148,826,1039,885,938,944,935,939,1036,880,1146,822,1176,812,1189,808,1202,798,1232,765,1252,733,1263,701,1270,669,1277,597,1283,556,1295,510,1323,433"/>
-<area shape="poly" id="edge17_Node000015_Node000014" title=" " alt="" coords="1433,432,1524,556,1520,559,1429,435"/>
-<area shape="poly" id="edge16_Node000004_Node000015" title=" " alt="" coords="1522,653,1480,690,1427,731,1368,770,1304,802,1261,814,1225,816,1190,817,1147,827,1092,849,1037,876,938,935,935,931,1034,872,1090,844,1146,821,1189,812,1225,811,1260,809,1302,798,1365,766,1424,726,1476,686,1518,649"/>
-<area shape="rect" id="Node000016" title=" " alt="" coords="5,735,147,800"/>
-<area shape="poly" id="edge19_Node000003_Node000016" title=" " alt="" coords="89,799,150,968,196,1079,249,1188,289,1257,285,1260,244,1191,191,1081,145,970,84,801"/>
-<area shape="poly" id="edge20_Node000016_Node000017" title=" " alt="" coords="184,387,87,735,82,734,178,386"/>
-<area shape="rect" id="Node000018" title=" " alt="" coords="1159,974,1260,1039"/>
-<area shape="poly" id="edge22_Node000003_Node000018" title=" " alt="" coords="1169,1042,1066,1114,1002,1155,936,1192,822,1246,705,1295,499,1371,498,1366,703,1290,820,1241,933,1187,999,1150,1063,1110,1166,1037"/>
-<area shape="rect" id="Node000019" title=" " alt="" coords="1705,571,1847,651"/>
-<area shape="poly" id="edge23_Node000018_Node000019" title=" " alt="" coords="1741,663,1695,713,1641,759,1582,803,1461,880,1349,942,1262,985,1259,980,1347,937,1459,876,1579,799,1637,755,1691,709,1737,660"/>
-<area shape="rect" id="Node000020" title=" " alt="" coords="1707,301,1845,381"/>
-<area shape="poly" id="edge24_Node000019_Node000020" title=" " alt="" coords="1779,395,1779,570,1773,570,1773,395"/>
-<area shape="rect" id="Node000021" title=" " alt="" coords="1695,120,1857,185"/>
-<area shape="poly" id="edge25_Node000020_Node000021" title=" " alt="" coords="1779,199,1779,301,1773,301,1773,199"/>
-<area shape="rect" id="Node000022" title=" " alt="" coords="1727,5,1825,71"/>
-<area shape="poly" id="edge26_Node000021_Node000022" title=" " alt="" coords="1779,85,1779,120,1773,120,1773,85"/>
-<area shape="rect" id="Node000023" href="$structslick_1_1logger_1_1RotationConfig.html" title=" " alt="" coords="435,1607,632,1732"/>
-<area shape="poly" id="edge28_Node000001_Node000023" title=" " alt="" coords="487,1734,449,1784,445,1780,483,1731"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="221,2000,445,2296"/>
+<area shape="rect" id="Node000002" href="$classslick_1_1logger_1_1FileSink.html" title=" " alt="" coords="258,1788,407,1927"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="334,1940,335,2001,330,2000,332,1944"/>
+<area shape="rect" id="Node000003" href="$classslick_1_1logger_1_1FileSinkBase.html" title="Shared file&#45;stream plumbing for sinks that write to a file." alt="" coords="298,1398,483,1738"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="354,1751,349,1789,344,1787,352,1756"/>
+<area shape="rect" id="Node000004" href="$classslick_1_1logger_1_1ISink.html" title=" " alt="" coords="756,918,930,1325"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="744,1221,485,1478,481,1475,747,1216"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="338,650,413,722"/>
+<area shape="poly" id="edge29_Node000001_Node000005" title=" " alt="" coords="337,721,301,757,258,804,217,859,185,919,167,972,162,1016,166,1120,166,1859,170,1897,180,1935,195,1971,215,2007,209,2007,190,1974,175,1937,165,1898,161,1859,161,1120,157,1016,162,971,180,917,212,856,254,800,297,753,339,716"/>
+<area shape="poly" id="edge27_Node000003_Node000005" title=" " alt="" coords="377,719,390,1381,384,1381,375,724"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="382,719,408,817,423,862,440,892,453,902,467,906,482,909,501,915,629,983,745,1054,740,1055,626,988,498,920,481,914,465,912,451,907,435,895,418,865,402,818,382,724"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="305,331,433,420"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="370,432,377,650,372,649,370,438"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="1066,650,1237,722"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="1148,719,1131,804,1115,851,1092,895,1060,940,1023,981,945,1051,941,1047,1020,977,1056,936,1088,892,1110,849,1126,803,1146,724"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="917,339,1039,412"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="965,424,962,457,962,489,968,520,982,548,997,560,1014,563,1034,564,1056,572,1098,608,1132,650,1126,650,1094,612,1053,576,1033,569,1013,568,995,565,977,552,963,522,957,489,957,456,963,429"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="1447,641,1685,730"/>
+<area shape="poly" id="edge18_Node000015_Node000008" title=" " alt="" coords="1038,417,1151,486,1217,519,1284,547,1324,557,1357,558,1390,559,1430,572,1482,603,1527,641,1522,641,1479,607,1428,576,1389,565,1357,563,1324,562,1283,553,1214,524,1148,490,1039,422"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="521,127,540,199"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="538,165,642,205,790,270,905,330,900,332,788,275,640,210,540,170"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="457,339,603,412"/>
+<area shape="poly" id="edge14_Node000013_Node000009" title=" " alt="" coords="531,196,533,323,528,322,530,202"/>
+<area shape="rect" id="Node000017" title=" " alt="" coords="142,339,260,412"/>
+<area shape="poly" id="edge21_Node000017_Node000009" title=" " alt="" coords="519,169,425,204,358,235,294,274,265,300,239,328,234,325,261,296,291,270,356,231,423,199,523,165"/>
+<area shape="rect" id="Node000010" href="$classslick_1_1logger_1_1TimestampFormatter.html" title="Class to format timestamps in various formats." alt="" coords="867,574,1042,797"/>
+<area shape="poly" id="edge9_Node000004_Node000010" title=" " alt="" coords="927,794,902,902,897,900,925,799"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="642,331,776,420"/>
+<area shape="poly" id="edge10_Node000004_Node000011" title=" " alt="" coords="707,417,706,492,706,586,712,692,727,797,755,902,750,902,722,798,707,692,701,586,701,492,705,422"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="505,641,665,730"/>
+<area shape="poly" id="edge12_Node000012_Node000011" title=" " alt="" coords="690,422,660,504,611,626,606,624,655,502,692,417"/>
+<area shape="poly" id="edge11_Node000004_Node000012" title=" " alt="" coords="577,727,575,767,574,808,580,852,593,893,622,942,659,986,701,1025,745,1059,740,1060,698,1029,656,990,618,945,588,895,574,853,569,809,570,766,576,733"/>
+<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="488,426,473,453,459,484,453,517,459,549,472,575,489,598,529,640,524,642,485,602,467,577,454,551,448,517,454,483,468,450,490,421"/>
+<area shape="rect" id="Node000014" href="$classslick_1_1logger_1_1PatternFormatter.html" title="A log line layout, compiled once from an spdlog&#45;style pattern string." alt="" coords="1262,272,1470,479"/>
+<area shape="poly" id="edge15_Node000004_Node000014" title=" " alt="" coords="1329,476,1300,575,1290,624,1285,669,1284,748,1280,785,1270,821,1251,858,1219,896,1201,908,1183,912,1165,914,1145,920,1040,979,946,1044,942,1040,1037,975,1142,915,1164,908,1182,906,1198,903,1215,892,1246,855,1265,819,1275,784,1279,748,1280,669,1284,624,1295,573,1327,481"/>
+<area shape="poly" id="edge17_Node000015_Node000014" title=" " alt="" coords="1433,476,1532,627,1526,627,1432,481"/>
+<area shape="poly" id="edge16_Node000004_Node000015" title=" " alt="" coords="1511,732,1431,799,1371,853,1344,875,1304,896,1260,908,1224,909,1188,910,1144,920,1091,944,1039,974,946,1038,942,1034,1036,969,1089,940,1143,915,1187,904,1224,904,1260,903,1303,891,1341,871,1368,849,1427,795,1515,728"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="5,821,143,894"/>
+<area shape="poly" id="edge19_Node000003_Node000016" title=" " alt="" coords="84,890,147,1079,193,1202,246,1324,292,1410,287,1410,241,1326,188,1204,142,1081,84,896"/>
+<area shape="poly" id="edge20_Node000016_Node000017" title=" " alt="" coords="188,428,86,822,81,821,188,423"/>
+<area shape="rect" id="Node000018" title=" " alt="" coords="1156,1085,1254,1158"/>
+<area shape="poly" id="edge22_Node000003_Node000018" title=" " alt="" coords="1164,1159,1069,1241,1008,1286,944,1327,828,1390,709,1446,596,1493,500,1531,497,1526,594,1488,707,1441,826,1385,941,1323,1005,1281,1066,1236,1168,1156"/>
+<area shape="rect" id="Node000019" title=" " alt="" coords="1709,641,1848,730"/>
+<area shape="poly" id="edge23_Node000018_Node000019" title=" " alt="" coords="1744,740,1699,799,1644,851,1584,900,1460,985,1344,1053,1255,1099,1252,1095,1342,1048,1457,981,1581,895,1640,847,1695,796,1740,744"/>
+<area shape="rect" id="Node000020" title=" " alt="" coords="1711,331,1845,420"/>
+<area shape="poly" id="edge24_Node000019_Node000020" title=" " alt="" coords="1779,432,1781,642,1776,641,1777,437"/>
+<area shape="rect" id="Node000021" title=" " alt="" coords="1699,127,1858,199"/>
+<area shape="poly" id="edge25_Node000020_Node000021" title=" " alt="" coords="1779,212,1781,332,1776,330,1777,217"/>
+<area shape="rect" id="Node000022" title=" " alt="" coords="1730,5,1826,78"/>
+<area shape="poly" id="edge26_Node000021_Node000022" title=" " alt="" coords="1779,90,1781,128,1776,126,1777,95"/>
+<area shape="rect" id="Node000023" href="$structslick_1_1logger_1_1RotationConfig.html" title=" " alt="" coords="431,1788,624,1927"/>
+<area shape="poly" id="edge28_Node000001_Node000023" title=" " alt="" coords="483,1925,443,1989,439,1985,479,1929"/>
 </map>

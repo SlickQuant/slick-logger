@@ -17,6 +17,6 @@ var structslick_1_1logger_1_1LogArgument =
     [ "u64", "structslick_1_1logger_1_1LogArgument.html#a0ed81968316ddb68489f03f2d6cc0973", null ],
     [ "u8", "structslick_1_1logger_1_1LogArgument.html#adc8ec9ce7f15d2041b79b047b5c8756d", null ],
     [ "uc", "structslick_1_1logger_1_1LogArgument.html#a7d9de17f06609728560eea80c13c15c6", null ],
-    [ "value", "structslick_1_1logger_1_1LogArgument.html#afd3edfa830e052d2a3553c860bd24790", null ],
+    [ "value", "structslick_1_1logger_1_1LogArgument.html#a915126d4e02c5079bebda4a4f7e14735", null ],
     [ "wc", "structslick_1_1logger_1_1LogArgument.html#a1f354b2e4cdfefd07d2386218b8f9f6a", null ]
 ];
