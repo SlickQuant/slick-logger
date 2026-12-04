@@ -230,14 +230,14 @@ Additional Inherited Members</h2></td></tr>
 <p>Every <a class="el" href="structslick_1_1logger_1_1BinaryView.html" title="Non-owning view over raw bytes to be logged verbatim.">BinaryView</a> argument of an entry is written out verbatim, in the order it was logged. Nothing else about the entry reaches the file: no timestamp, level, format string, separators or framing. The file is exactly the concatenation of what the caller encoded, so the encoding (and any framing needed to read it back) is entirely the caller's to define.</p>
 <div class="fragment"><div class="line"><span class="keyword">auto</span> capture = <a class="code hl_function" href="classslick_1_1logger_1_1Logger.html#a22523580063ab21b3eb7afa74c6944da">Logger::instance</a>().<a class="code hl_function" href="classslick_1_1logger_1_1Logger.html#a72dda15eebb73dead960c4b128a5c86a">add_binary_sink</a>(<span class="stringliteral">&quot;md.bin&quot;</span>, <span class="stringliteral">&quot;capture&quot;</span>);</div>
 <div class="line"><a class="code hl_define" href="logger_8hpp.html#a0aabc8c46a852db7489407d00368840c">LOG_SINK_INFO</a>(capture, <span class="stringliteral">&quot;{}&quot;</span>, <a class="code hl_function" href="namespaceslick_1_1logger.html#a6a34b78ec86e2c0904131f4e67b8fd90">slick::logger::as_binary</a>(&amp;msg, <span class="keyword">sizeof</span>(msg)));</div>
-<div class="ttc" id="aclassslick_1_1logger_1_1Logger_html_a22523580063ab21b3eb7afa74c6944da"><div class="ttname"><a href="classslick_1_1logger_1_1Logger.html#a22523580063ab21b3eb7afa74c6944da">slick::logger::Logger::instance</a></div><div class="ttdeci">static Logger &amp; instance()</div><div class="ttdef"><b>Definition</b> <a href="logger_8hpp_source.html#l07623">logger.hpp:7623</a></div></div>
-<div class="ttc" id="aclassslick_1_1logger_1_1Logger_html_a72dda15eebb73dead960c4b128a5c86a"><div class="ttname"><a href="classslick_1_1logger_1_1Logger.html#a72dda15eebb73dead960c4b128a5c86a">slick::logger::Logger::add_binary_sink</a></div><div class="ttdeci">std::shared_ptr&lt; BinarySink &gt; add_binary_sink(const std::filesystem::path &amp;path, std::string &amp;&amp;name=&quot;&quot;)</div><div class="ttdoc">Add a binary sink that writes raw payloads to a file.</div><div class="ttdef"><b>Definition</b> <a href="logger_8hpp_source.html#l09085">logger.hpp:9085</a></div></div>
-<div class="ttc" id="alogger_8hpp_html_a0aabc8c46a852db7489407d00368840c"><div class="ttname"><a href="logger_8hpp.html#a0aabc8c46a852db7489407d00368840c">LOG_SINK_INFO</a></div><div class="ttdeci">#define LOG_SINK_INFO(sink,...)</div><div class="ttdef"><b>Definition</b> <a href="logger_8hpp_source.html#l10895">logger.hpp:10895</a></div></div>
+<div class="ttc" id="aclassslick_1_1logger_1_1Logger_html_a22523580063ab21b3eb7afa74c6944da"><div class="ttname"><a href="classslick_1_1logger_1_1Logger.html#a22523580063ab21b3eb7afa74c6944da">slick::logger::Logger::instance</a></div><div class="ttdeci">static Logger &amp; instance()</div><div class="ttdef"><b>Definition</b> <a href="logger_8hpp_source.html#l07632">logger.hpp:7632</a></div></div>
+<div class="ttc" id="aclassslick_1_1logger_1_1Logger_html_a72dda15eebb73dead960c4b128a5c86a"><div class="ttname"><a href="classslick_1_1logger_1_1Logger.html#a72dda15eebb73dead960c4b128a5c86a">slick::logger::Logger::add_binary_sink</a></div><div class="ttdeci">std::shared_ptr&lt; BinarySink &gt; add_binary_sink(const std::filesystem::path &amp;path, std::string &amp;&amp;name=&quot;&quot;)</div><div class="ttdoc">Add a binary sink that writes raw payloads to a file.</div><div class="ttdef"><b>Definition</b> <a href="logger_8hpp_source.html#l09094">logger.hpp:9094</a></div></div>
+<div class="ttc" id="alogger_8hpp_html_a0aabc8c46a852db7489407d00368840c"><div class="ttname"><a href="logger_8hpp.html#a0aabc8c46a852db7489407d00368840c">LOG_SINK_INFO</a></div><div class="ttdeci">#define LOG_SINK_INFO(sink,...)</div><div class="ttdef"><b>Definition</b> <a href="logger_8hpp_source.html#l10927">logger.hpp:10927</a></div></div>
 <div class="ttc" id="anamespaceslick_1_1logger_html_a6a34b78ec86e2c0904131f4e67b8fd90"><div class="ttname"><a href="namespaceslick_1_1logger.html#a6a34b78ec86e2c0904131f4e67b8fd90">slick::logger::as_binary</a></div><div class="ttdeci">BinaryView as_binary(const void *data, size_t size) noexcept</div><div class="ttdoc">View raw bytes as a loggable binary payload.</div><div class="ttdef"><b>Definition</b> <a href="logger_8hpp_source.html#l01283">logger.hpp:1283</a></div></div>
 </div><!-- fragment --><p>Entries carrying no binary argument produce no output. The sink is dedicated by default so broadcast text entries, which it could not write anyway, never reach it; call set_dedicated(false) to also receive them.</p>
 <p>Payloads are capped at kMaxPayloadBytes (see as_binary). Split larger records across several calls. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02286">2286</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02293">2293</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ab7381fe3b0ccff28d0d45b39ec130c9c" name="ab7381fe3b0ccff28d0d45b39ec130c9c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab7381fe3b0ccff28d0d45b39ec130c9c">&#9670;&#160;</a></span>BinarySink()</h2>
@@ -266,7 +266,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l07017">7017</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l07026">7026</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -297,7 +297,7 @@ Additional Inherited Members</h2></td></tr>
 <p>Bytes this sink has written since it was constructed. </p>
 <p>Safe to poll from any thread while logging is in flight. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02294">2294</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02301">2301</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -329,7 +329,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Implements <a class="el" href="classslick_1_1logger_1_1ISink.html#a03730d6350d4f2769d52ec51a8f79d41">slick::logger::ISink</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l07026">7026</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l07035">7035</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -363,7 +363,7 @@ Additional Inherited Members</h2></td></tr>
 <p>Write one payload to the stream. </p>
 <p>The extension point for framing: override to prefix a length, a header, or a record index. Called once per binary argument, on the writer thread only. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l07042">7042</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l07051">7051</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -388,7 +388,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02308">2308</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02315">2315</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>

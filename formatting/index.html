@@ -1341,9 +1341,9 @@ C++20 standard library, so it adds no dependency.</p>
 <p class="admonition-title">Note</p>
 <p><code>std::make_format_args</code> requires all arguments to be lvalues. Pass temporary values through a named variable.</p>
 </div>
-<div class="admonition warning">
-<p class="admonition-title">Limitation</p>
-<p>Types that need their own <code>std::formatter</code> specialization (stored as <code>handle</code> inside <code>std::format_args</code>) are not supported this way and are logged as <code>&lt;handle&gt;</code>. Use the normal variadic log call for them.</p>
+<div class="admonition note">
+<p class="admonition-title">Custom types</p>
+<p>A type with its own <code>std::formatter</code> specialization reaches the logger inside <code>std::format_args</code> as a <code>handle</code>, and so does <code>__int128</code> under libc++ and newer libstdc++. The logger formats it on the calling thread as <code>{}</code> would and stores the text, so width and alignment from the log format still apply but a type-specific spec doesn't. If the formatter throws, the argument is logged as <code>&lt;handle&gt;</code>.</p>
 </div>
 <h2 id="log-pattern-formatting">Log Pattern Formatting<a class="headerlink" href="#log-pattern-formatting" title="Permanent link">&para;</a></h2>
 <p>By default a line looks like this, and every field is fixed:</p>

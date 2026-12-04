@@ -362,7 +362,7 @@ Variables</h2></td></tr>
 <tr><td class="fieldname"><a id="ace5117648e86924f7f8cce849b3cb7d9a93471577e404d3c64ee8b7ef0fc2f3de" name="ace5117648e86924f7f8cce849b3cb7d9a93471577e404d3c64ee8b7ef0fc2f3de"></a>SharedCollector&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01366">1366</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01373">1373</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -396,7 +396,7 @@ Variables</h2></td></tr>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l03715">3715</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l03722">3722</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -443,7 +443,7 @@ Variables</h2></td></tr>
 </dl>
 <p>Supported spec flags: 'X' for uppercase hex (lowercase by default) and a ".N" precision capping how many bytes are rendered. The default cap keeps a 64KB payload from turning into a 128KB console line; when it bites, the byte count of the whole payload is appended. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l04998">4998</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05007">5007</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -491,7 +491,7 @@ Variables</h2></td></tr>
 
 <p><a class="el" href="#a0d74479a56a13ffeaada7c986c0f4a6c" title="Write the built-in log line: &quot;&lt;time&gt; [LEVEL][ [pid[:tag]]][ [file:line]] &lt;message&gt;&quot;.">write_default_layout()</a> for a caller holding a string rather than a writer. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l06002">6002</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l06011">6011</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -526,7 +526,7 @@ Variables</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>false if the message could not be formatted. What was appended is then the "[FORMAT_ERROR: ...]" text, never a partial message.</dd></dl>
 <p>The format string is only ever viewed, never copied, and every argument is formatted straight into <code class="param">out</code>, so a caller that reuses <code class="param">out</code> formats a line without allocating once the buffer has grown to fit. A literal format is parsed only the first time it is seen; see detail::message_formats. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05874">5874</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05883">5883</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -570,7 +570,7 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05156">5156</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05165">5165</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -612,7 +612,7 @@ template&lt;typename T&gt; </div>
 <dl class="section note"><dt>Note</dt><dd>The value is taken by value on purpose. <a class="el" href="structslick_1_1logger_1_1LogEntry.html">LogEntry</a> and <a class="el" href="structslick_1_1logger_1_1LogArgument.html">LogArgument</a> are "#pragma pack(1)", so their members can sit at misaligned addresses, and std::make_format_args binds a reference to whatever it is handed. Binding that reference directly to a packed member is undefined behavior, which UBSan reports as "reference binding to misaligned
       address". Reading a packed member into a by-value parameter is well defined, and the parameter itself is always suitably aligned. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05148">5148</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05157">5157</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -647,7 +647,7 @@ template&lt;typename T&gt; </div>
 <p>The same text std::format produces for "{}", written directly: integers in decimal, floating point as the shortest round-trip std::to_chars form (which is how std::format defines "{}"), pointers as 0x-prefixed lowercase hex, text appended as it is. std::format has to parse a spec and dispatch through type-erased arguments to reach the same result, and "{}" is by far the most common field, so skipping it is most of what a line spends on its arguments.</p>
 <p>Anything whose rendering is not a plain conversion (an infinity or NaN, a null string, a binary payload) goes through append_log_argument instead, so the output never depends on which path was taken. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05283">5283</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05292">5292</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -757,7 +757,7 @@ template&lt;typename T&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05101">5101</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05110">5110</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -811,7 +811,7 @@ template&lt;typename T&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05967">5967</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05976">5976</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -848,7 +848,7 @@ template&lt;typename T&gt; </div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05121">5121</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05130">5130</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -882,7 +882,7 @@ template&lt;typename T&gt; </div>
 <p>Encode one Unicode code point as UTF-8. </p>
 <dl class="section return"><dt>Returns</dt><dd>Number of bytes written to <code class="param">out</code>, or 0 if <code class="param">code_point</code> is not a Unicode scalar value: an unpaired UTF-16 surrogate (what a lone wchar_t holding half a surrogate pair looks like on Windows) or a value beyond U+10FFFF. Those have no character to encode. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05067">5067</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05076">5076</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -915,7 +915,7 @@ template&lt;typename T&gt; </div>
 
 <p>Convenience wrapper around append_binary_arg for callers that want a string. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05031">5031</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05040">5040</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -973,7 +973,7 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01465">1465</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01472">1472</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1002,7 +1002,7 @@ template&lt;typename T&gt; </div>
 
 <p>Length of the entry's source file name, or 0 when it carries no location. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05976">5976</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05985">5985</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1031,7 +1031,7 @@ template&lt;typename T&gt; </div>
 
 <p>Most <a class="el" href="#a27fc0cfc050388a15e44a5eb0df170a8">write_source_location()</a> writes, given the length of the file name. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05937">5937</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05946">5946</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1061,7 +1061,7 @@ template&lt;typename T&gt; </div>
 <p>Presentation type of a "{...}" spec, or '\0' if it has none. </p>
 <p>The presentation type is the single character just before the closing brace, and can only appear after a ':'. A trailing width or precision digit ("{:5}") is not a type, and neither is the last character of a fill/align pair ("{:x&lt;5}"), so only the recognized type letters are reported. Only the types that matter to a character argument are listed. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05046">5046</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05055">5055</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1174,7 +1174,7 @@ template&lt;typename T&gt; </div>
 <p>View the payload of an <a class="el" href="#a3d216ece2ff5f7efd58310548de2fd5fa1649cff06611a6025da3dd511a97fb43">ArgType::BLOB</a> argument. </p>
 <dl class="section note"><dt>Note</dt><dd>Unlike view_string_ref, the stored length is authoritative and a length of 0 means an empty payload. Binary payloads can contain NUL bytes, so the strlen fallback that view_string_ref uses would read past the end. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l04981">4981</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l04990">4990</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1204,7 +1204,7 @@ template&lt;typename T&gt; </div>
 <p>View a resolved <a class="el" href="structslick_1_1logger_1_1StringRef.html" title="Reference to a string, either by address or by ring-buffer index.">StringRef</a>, preferring the stored length over a strlen scan. </p>
 <dl class="section note"><dt>Note</dt><dd>Only valid on entries whose references have been resolved to addresses, which is always the case by the time a sink sees them. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l04968">4968</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l04977">4977</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1253,7 +1253,7 @@ template&lt;typename T&gt; </div>
 <p>Write the built-in log line: "&lt;time&gt; [LEVEL][ [pid[:tag]]][ [file:line]] &lt;message&gt;". </p>
 <p>The one definition of the default layout. The no-pattern path and the %+ flag both come here, so the two cannot drift apart. The timestamp is whatever the sink is configured for, microseconds unless the caller changed it. The writer must have <a class="el" href="#a9d30972c6a438f63e8a3550ac24cc6a7" title="Most write_default_layout() takes out of a line_writer&#39;s budget.">default_layout_bound()</a> left in its budget. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05988">5988</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05997">5997</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1287,7 +1287,7 @@ template&lt;typename T&gt; </div>
 <p>Write the producing process id (and tag, when set) into a formatted line. </p>
 <p>Only multi-process entries carry a pid, so single-process output is unaffected. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05946">5946</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05955">5955</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1318,7 +1318,7 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05925">5925</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05934">5934</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1354,7 +1354,7 @@ template&lt;typename T&gt; </div>
 <div class="line"> </div>
 <div class="line">    <span class="keyword">false</span></div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01335">1335</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01342">1342</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1383,7 +1383,7 @@ template&lt;typename... Args&gt; </div>
 <div class="line">    <span class="keyword">sizeof</span>...(Args) == 1 &amp;&amp;</div>
 <div class="line">    (std::is_convertible_v&lt;std::decay_t&lt;Args&gt;, std::format_args&gt; || ...)</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01352">1352</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01359">1359</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1434,7 +1434,7 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01381">1381</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01388">1388</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1460,7 +1460,7 @@ template&lt;typename... Args&gt; </div>
 
 <p>Per-entry flags stored in <a class="el" href="structslick_1_1logger_1_1LogEntry.html#a3ed972cbfa166e6bcae6c794554029cd">LogEntry::flags</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01378">1378</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01385">1385</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1484,7 +1484,7 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01394">1394</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01401">1401</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1508,7 +1508,7 @@ template&lt;typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01386">1386</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l01393">1393</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -1564,7 +1564,7 @@ template&lt;typename... Args&gt; </div>
 <p>To log more than this, pass the payload as several arguments of a single log call:</p>
 <div class="fragment"><div class="line"><a class="code hl_define" href="logger_8hpp.html#a0aabc8c46a852db7489407d00368840c">LOG_SINK_INFO</a>(sink, <span class="stringliteral">&quot;{}{}&quot;</span>, <a class="code hl_function" href="#a6a34b78ec86e2c0904131f4e67b8fd90">as_binary</a>(p, <a class="code hl_variable" href="#a725ba841a92ba5d040ec8c2b4f060332">kMaxPayloadBytes</a>),</div>
 <div class="line">                            <a class="code hl_function" href="#a6a34b78ec86e2c0904131f4e67b8fd90">as_binary</a>(p + <a class="code hl_variable" href="#a725ba841a92ba5d040ec8c2b4f060332">kMaxPayloadBytes</a>, rest));</div>
-<div class="ttc" id="alogger_8hpp_html_a0aabc8c46a852db7489407d00368840c"><div class="ttname"><a href="logger_8hpp.html#a0aabc8c46a852db7489407d00368840c">LOG_SINK_INFO</a></div><div class="ttdeci">#define LOG_SINK_INFO(sink,...)</div><div class="ttdef"><b>Definition</b> <a href="logger_8hpp_source.html#l10895">logger.hpp:10895</a></div></div>
+<div class="ttc" id="alogger_8hpp_html_a0aabc8c46a852db7489407d00368840c"><div class="ttname"><a href="logger_8hpp.html#a0aabc8c46a852db7489407d00368840c">LOG_SINK_INFO</a></div><div class="ttdeci">#define LOG_SINK_INFO(sink,...)</div><div class="ttdef"><b>Definition</b> <a href="logger_8hpp_source.html#l10927">logger.hpp:10927</a></div></div>
 <div class="ttc" id="anamespaceslick_1_1logger_html_a6a34b78ec86e2c0904131f4e67b8fd90"><div class="ttname"><a href="#a6a34b78ec86e2c0904131f4e67b8fd90">slick::logger::as_binary</a></div><div class="ttdeci">BinaryView as_binary(const void *data, size_t size) noexcept</div><div class="ttdoc">View raw bytes as a loggable binary payload.</div><div class="ttdef"><b>Definition</b> <a href="logger_8hpp_source.html#l01283">logger.hpp:1283</a></div></div>
 <div class="ttc" id="anamespaceslick_1_1logger_html_a725ba841a92ba5d040ec8c2b4f060332"><div class="ttname"><a href="#a725ba841a92ba5d040ec8c2b4f060332">slick::logger::kMaxPayloadBytes</a></div><div class="ttdeci">constexpr uint32_t kMaxPayloadBytes</div><div class="ttdoc">Largest payload the string ring accepts in a single reservation.</div><div class="ttdef"><b>Definition</b> <a href="logger_8hpp_source.html#l01249">logger.hpp:1249</a></div></div>
 </div><!-- fragment --><p>A <a class="el" href="classslick_1_1logger_1_1BinarySink.html" title="Writes raw binary payloads to a file, byte for byte.">BinarySink</a> writes an entry's payloads back to back with nothing between them, so the file is byte-identical to the unsplit buffer. Spreading the chunks over separate log calls does not work: the queue is multi-producer, so another thread's entry can land between them and interleave the two payloads. One entry is the unit of atomicity, which caps a payload at SLICK_LOGGER_MAX_ARGS * kMaxPayloadBytes. </p>
@@ -1596,7 +1596,7 @@ template&lt;typename... Args&gt; </div>
 <p>Most <a class="el" href="#afc7e40248394e1fb25b63b001bfd3f5a" title="Write the producing process id (and tag, when set) into a formatted line.">write_process_id()</a> writes. </p>
 <p>A bound rather than an exact size, so sizing a line costs neither a digit count nor a scan of the tag. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05961">5961</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l05970">5970</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>

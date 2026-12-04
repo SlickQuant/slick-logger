@@ -1103,8 +1103,8 @@
   array, has the same type and is treated the same way, so changing or destroying it before the
   writer thread consumes the entry corrupts the output. Pass <code>std::string_view{member}</code> instead.
   See <a href="../formatting/#string-formatting-with-stdformat">Formatting</a>.</li>
-<li>A pre-built <code>std::format_args</code> cannot carry types that need their own <code>std::formatter</code>
-  specialization: those are logged as <code>&lt;handle&gt;</code>. Use the variadic call for them. See
+<li>A pre-built <code>std::format_args</code> formats a type with its own <code>std::formatter</code> on the
+  calling thread, as <code>{}</code> would, so only width and alignment apply to it later. See
   <a href="../formatting/#passing-stdformat_args">Passing std::format_args</a>.</li>
 </ul>
 <h2 id="fixed-limits">Fixed limits<a class="headerlink" href="#fixed-limits" title="Permanent link">&para;</a></h2>

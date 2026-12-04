@@ -224,7 +224,7 @@ Additional Inherited Members</h2></td></tr>
 <div class="textblock"><p>Shared file-stream plumbing for sinks that write to a file. </p>
 <p>Owns the stream, its explicit buffer, the path, and the write cache text sinks batch their lines in (see <a class="el" href="#acee0242dfdec383abdfff37fc6905f5b" title="Render entry as a line into the write cache.">write_line()</a>). Says nothing about what goes into the file, which is what lets <a class="el" href="classslick_1_1logger_1_1FileSink.html">FileSink</a> (text) and <a class="el" href="classslick_1_1logger_1_1BinarySink.html" title="Writes raw binary payloads to a file, byte for byte.">BinarySink</a> (raw bytes) share it. A subclass writing file_stream_ directly should call <a class="el" href="#a965c7d96fa7cf466794b98adff9ea409" title="Hand everything in the write cache to the stream.">write_cached()</a> first if it also uses <a class="el" href="#acee0242dfdec383abdfff37fc6905f5b" title="Render entry as a line into the write cache.">write_line()</a>, or its bytes land ahead of cached lines. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02129">2129</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02136">2136</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a620c5c6a0f2928fb975faf2ac519c16a" name="a620c5c6a0f2928fb975faf2ac519c16a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a620c5c6a0f2928fb975faf2ac519c16a">&#9670;&#160;</a></span>~FileSinkBase()</h2>
@@ -251,7 +251,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Hands whatever is still in the write cache to the file. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l06718">6718</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l06727">6727</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -295,7 +295,7 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l06709">6709</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l06718">6718</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -326,7 +326,7 @@ Additional Inherited Members</h2></td></tr>
 <p>Hand the write cache to the file, then close the stream. </p>
 <p>What rotation calls, so cached lines land in the file they were written for. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l06729">6729</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l06738">6738</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -353,7 +353,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02134">2134</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02141">2141</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -384,7 +384,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Implements <a class="el" href="classslick_1_1logger_1_1ISink.html#ad4e65e77002376701119cce3a7566a25">slick::logger::ISink</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l06722">6722</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l06731">6731</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -418,7 +418,7 @@ Additional Inherited Members</h2></td></tr>
 <p>Open file_stream_ on path, creating any missing parent directories first. </p>
 <p>Callers check file_stream_ afterwards to report failures in their own terms. Directory creation is best-effort: if it fails the open fails too, which the caller already handles. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l06703">6703</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l06712">6712</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -448,7 +448,7 @@ Additional Inherited Members</h2></td></tr>
 <p>Bytes a text sink collects before handing them to the file in one write, kDefaultWriteCacheSize unless changed. </p>
 <p>Smaller keeps less unwritten during a long burst; 0 writes every line as it comes. Set it before the sink is added to a running logger: the writer thread is what fills the cache. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02143">2143</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02150">2150</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -475,7 +475,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02144">2144</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02151">2151</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -504,7 +504,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Hand everything in the write cache to the stream. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l06734">6734</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l06743">6743</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -536,7 +536,7 @@ Additional Inherited Members</h2></td></tr>
 <p>The line is formatted straight into the cache and ended with kLineEnding, and the cache goes to the stream in one write once it reaches <a class="el" href="#a0a3903020338fed078b3cce5a78efa7d">write_cache_size()</a>. Per line that is a few copies instead of two stream insertions; on MSVC each of those also made the CRT scan the text to turn '<br  />
 ' into "\r\n", which cost more than formatting the line. So text sinks open their streams binary and translate here, newlines inside a message included, which leaves the file what text mode would have made it. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l06742">6742</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l06751">6751</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -561,7 +561,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02190">2190</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02197">2197</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -585,7 +585,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02195">2195</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02202">2202</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -612,7 +612,7 @@ Additional Inherited Members</h2></td></tr>
 <p>See <a class="el" href="#aa78be15eeeebd6f3a93c9c1a9e05e717" title="Bytes a text sink collects before handing them to the file in one write, kDefaultWriteCacheSize unles...">set_write_cache_size()</a>. </p>
 <p>256 KiB: measured on Windows, 64 KiB made a line 20-30% slower, and 1 MiB made it 2-13% faster for four times the memory. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02148">2148</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02155">2155</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -638,7 +638,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Size of the explicit stream buffer installed by <a class="el" href="#a8f014c0e59cf48ad64921c3e74fd5891" title="Open file_stream_ on path, creating any missing parent directories first.">open_stream()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02188">2188</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02195">2195</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -665,7 +665,7 @@ Additional Inherited Members</h2></td></tr>
 <p>Backing store for file_stream_'s buffer. </p>
 <p>Held by the sink so it outlives every open/close cycle; pubsetbuf() does not take ownership. Declared before file_stream_ so it is destroyed after it: ~ofstream flushes from this buffer. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02194">2194</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02201">2201</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -691,7 +691,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Lines rendered by <a class="el" href="#acee0242dfdec383abdfff37fc6905f5b" title="Render entry as a line into the write cache.">write_line()</a> and not yet handed to file_stream_. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02197">2197</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02204">2204</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -715,7 +715,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02198">2198</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02205">2205</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>

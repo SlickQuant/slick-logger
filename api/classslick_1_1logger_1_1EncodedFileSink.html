@@ -233,10 +233,10 @@ Additional Inherited Members</h2></td></tr>
 <p>Read it back with <a class="el" href="classslick_1_1logger_1_1EncodedLogReader.html" title="Reads a file written by EncodedFileSink back as LogEntry values.">EncodedLogReader</a>, or render it with the slick_log_decode tool, which writes exactly what a <a class="el" href="classslick_1_1logger_1_1FileSink.html">FileSink</a> would have. Each sink starts its session with a header, so appending to an existing file is fine. Not rotated.</p>
 <div class="fragment"><div class="line"><a class="code hl_function" href="classslick_1_1logger_1_1Logger.html#a22523580063ab21b3eb7afa74c6944da">Logger::instance</a>().<a class="code hl_function" href="classslick_1_1logger_1_1Logger.html#ae937f51ec8b25aa73b37da75162d4f5e">add_encoded_file_sink</a>(<span class="stringliteral">&quot;app.slog&quot;</span>);</div>
 <div class="line"><span class="comment">// later: slick_log_decode app.slog -o app.log</span></div>
-<div class="ttc" id="aclassslick_1_1logger_1_1Logger_html_a22523580063ab21b3eb7afa74c6944da"><div class="ttname"><a href="classslick_1_1logger_1_1Logger.html#a22523580063ab21b3eb7afa74c6944da">slick::logger::Logger::instance</a></div><div class="ttdeci">static Logger &amp; instance()</div><div class="ttdef"><b>Definition</b> <a href="logger_8hpp_source.html#l07623">logger.hpp:7623</a></div></div>
-<div class="ttc" id="aclassslick_1_1logger_1_1Logger_html_ae937f51ec8b25aa73b37da75162d4f5e"><div class="ttname"><a href="classslick_1_1logger_1_1Logger.html#ae937f51ec8b25aa73b37da75162d4f5e">slick::logger::Logger::add_encoded_file_sink</a></div><div class="ttdeci">std::shared_ptr&lt; EncodedFileSink &gt; add_encoded_file_sink(const std::filesystem::path &amp;path, std::string &amp;&amp;name=&quot;&quot;)</div><div class="ttdoc">Add a sink that writes entries in binary, rendered later by slick_log_decode.</div><div class="ttdef"><b>Definition</b> <a href="logger_8hpp_source.html#l09089">logger.hpp:9089</a></div></div>
+<div class="ttc" id="aclassslick_1_1logger_1_1Logger_html_a22523580063ab21b3eb7afa74c6944da"><div class="ttname"><a href="classslick_1_1logger_1_1Logger.html#a22523580063ab21b3eb7afa74c6944da">slick::logger::Logger::instance</a></div><div class="ttdeci">static Logger &amp; instance()</div><div class="ttdef"><b>Definition</b> <a href="logger_8hpp_source.html#l07632">logger.hpp:7632</a></div></div>
+<div class="ttc" id="aclassslick_1_1logger_1_1Logger_html_ae937f51ec8b25aa73b37da75162d4f5e"><div class="ttname"><a href="classslick_1_1logger_1_1Logger.html#ae937f51ec8b25aa73b37da75162d4f5e">slick::logger::Logger::add_encoded_file_sink</a></div><div class="ttdeci">std::shared_ptr&lt; EncodedFileSink &gt; add_encoded_file_sink(const std::filesystem::path &amp;path, std::string &amp;&amp;name=&quot;&quot;)</div><div class="ttdoc">Add a sink that writes entries in binary, rendered later by slick_log_decode.</div><div class="ttdef"><b>Definition</b> <a href="logger_8hpp_source.html#l09098">logger.hpp:9098</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02481">2481</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02488">2488</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a60c8f5c81ae5cbc901dd9e2aa30c73b1" name="a60c8f5c81ae5cbc901dd9e2aa30c73b1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a60c8f5c81ae5cbc901dd9e2aa30c73b1">&#9670;&#160;</a></span>EncodedFileSink()</h2>
@@ -265,7 +265,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l07162">7162</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l07171">7171</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -294,7 +294,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Hands whatever is still buffered to the file. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l07179">7179</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l07188">7188</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -324,7 +324,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Bytes in the current file, written or still buffered. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02497">2497</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02504">2504</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -353,7 +353,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Implements <a class="el" href="classslick_1_1logger_1_1ISink.html#ad4e65e77002376701119cce3a7566a25">slick::logger::ISink</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l07183">7183</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l07192">7192</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -385,7 +385,7 @@ template&lt;typename Retire&gt; </div>
 <p>Close the current file, let <code class="param">retire</code> move it aside, then start a new one. </p>
 <p>The new file, at the same path, starts with a header and defines each text again as entries use it, so every file decodes on its own. Call it only between entries, since an entry refers to texts defined in its own file. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02507">2507</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02514">2514</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -415,7 +415,7 @@ template&lt;typename Retire&gt; </div>
 <p>Most bytes of format strings and file names kept to refer to by id (16 MiB by default). </p>
 <p>Past it, new text goes inline in every entry using it. Set before logging: the writer thread reads it. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02493">2493</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02500">2500</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -449,7 +449,7 @@ template&lt;typename Retire&gt; </div>
 
 <p>Reimplemented in <a class="el" href="classslick_1_1logger_1_1RotatingEncodedFileSink.html#a828b1c3a497145f2cd39c11ada4d6324">slick::logger::RotatingEncodedFileSink</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l07211">7211</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l07220">7220</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>

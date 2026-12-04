@@ -127,10 +127,10 @@ Public Member Functions</h2></td></tr>
 <p>Both <code class="param">calibration</code> and <code class="param">resync_interval</code> are at least 1 ms. A shorter one, 0 or negative included, is raised to 1 ms. Without that floor on resync_interval, every <a class="el" href="#a0996197133d4a4d53f1a4fb949d41aa7" title="The current time, in nanoseconds since the Unix epoch.">now()</a> would pay for a re-anchor, which takes two clock reads.</p>
 <p>Where the counter cannot stand in for a clock (x86 without an invariant TSC, as some virtual machines report, or an architecture with no counter), <a class="el" href="#aea58370f6cd61b3155964e97553c38ce" title="False when this CPU has no counter that can stand in for a clock, in which case now() returns system_...">uses_cycle_counter()</a> is false and <a class="el" href="#a0996197133d4a4d53f1a4fb949d41aa7" title="The current time, in nanoseconds since the Unix epoch.">now()</a> is simply system_clock. The counter must also agree across cores, which it does on current x86 and ARM systems. On ARM64 its rate is fixed by the platform and can be much coarser: 24 MHz on Apple silicon, so ~42 ns steps there.</p>
 <div class="fragment"><div class="line"><a class="code hl_function" href="classslick_1_1logger_1_1Logger.html#a22523580063ab21b3eb7afa74c6944da">Logger::instance</a>().<a class="code hl_function" href="classslick_1_1logger_1_1Logger.html#a6ce49300cb1b9606a666e2cda87dc15e">set_timestamper</a>(std::make_shared&lt;slick::logger::TscTimestamper&gt;());</div>
-<div class="ttc" id="aclassslick_1_1logger_1_1Logger_html_a22523580063ab21b3eb7afa74c6944da"><div class="ttname"><a href="classslick_1_1logger_1_1Logger.html#a22523580063ab21b3eb7afa74c6944da">slick::logger::Logger::instance</a></div><div class="ttdeci">static Logger &amp; instance()</div><div class="ttdef"><b>Definition</b> <a href="logger_8hpp_source.html#l07623">logger.hpp:7623</a></div></div>
-<div class="ttc" id="aclassslick_1_1logger_1_1Logger_html_a6ce49300cb1b9606a666e2cda87dc15e"><div class="ttname"><a href="classslick_1_1logger_1_1Logger.html#a6ce49300cb1b9606a666e2cda87dc15e">slick::logger::Logger::set_timestamper</a></div><div class="ttdeci">void set_timestamper(std::shared_ptr&lt; ITimestamper &gt; timestamper)</div><div class="ttdoc">Replace the source of entry timestamps.</div><div class="ttdef"><b>Definition</b> <a href="logger_8hpp_source.html#l08955">logger.hpp:8955</a></div></div>
+<div class="ttc" id="aclassslick_1_1logger_1_1Logger_html_a22523580063ab21b3eb7afa74c6944da"><div class="ttname"><a href="classslick_1_1logger_1_1Logger.html#a22523580063ab21b3eb7afa74c6944da">slick::logger::Logger::instance</a></div><div class="ttdeci">static Logger &amp; instance()</div><div class="ttdef"><b>Definition</b> <a href="logger_8hpp_source.html#l07632">logger.hpp:7632</a></div></div>
+<div class="ttc" id="aclassslick_1_1logger_1_1Logger_html_a6ce49300cb1b9606a666e2cda87dc15e"><div class="ttname"><a href="classslick_1_1logger_1_1Logger.html#a6ce49300cb1b9606a666e2cda87dc15e">slick::logger::Logger::set_timestamper</a></div><div class="ttdeci">void set_timestamper(std::shared_ptr&lt; ITimestamper &gt; timestamper)</div><div class="ttdoc">Replace the source of entry timestamps.</div><div class="ttdef"><b>Definition</b> <a href="logger_8hpp_source.html#l08964">logger.hpp:8964</a></div></div>
 </div><!-- fragment --> 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02930">2930</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02937">2937</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a12d31e82fbd404b66e0135b57c1d6727" name="a12d31e82fbd404b66e0135b57c1d6727"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a12d31e82fbd404b66e0135b57c1d6727">&#9670;&#160;</a></span>TscTimestamper()</h2>
@@ -159,7 +159,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02984">2984</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02991">2991</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -191,7 +191,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Implements <a class="el" href="classslick_1_1logger_1_1ITimestamper.html#a579af2c055010f1d595e0c8e5b3fc586">slick::logger::ITimestamper</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l03033">3033</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l03040">3040</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -220,7 +220,7 @@ Public Member Functions</h2></td></tr>
 
 <p>How often <a class="el" href="#a0996197133d4a4d53f1a4fb949d41aa7" title="The current time, in nanoseconds since the Unix epoch.">now()</a> re-anchors: resync_interval, raised to 1 ms if shorter. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02942">2942</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02949">2949</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
@@ -249,7 +249,7 @@ Public Member Functions</h2></td></tr>
 
 <p>False when this CPU has no counter that can stand in for a clock, in which case <a class="el" href="#a0996197133d4a4d53f1a4fb949d41aa7" title="The current time, in nanoseconds since the Unix epoch.">now()</a> returns system_clock's time instead. </p>
 
-<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02939">2939</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="logger_8hpp_source.html#l02946">2946</a> of file <a class="el" href="logger_8hpp_source.html">logger.hpp</a>.</p>
 
 </div>
 </div>
