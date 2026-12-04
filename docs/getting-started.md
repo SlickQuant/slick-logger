@@ -7,7 +7,7 @@ Once slick-logger is in your build, [Configuration](configuration.md) lists ever
 
 - A C++20 compiler with `std::format` support (GCC 11+, Clang 14+, MSVC 19.29+)
 - CMake 3.20 or higher (for building examples/tests)
-- slick-queue 2.3.0 or newer. The string ring uses its `items_per_slot` constructor, and multi-process logging relies on its shared-memory support, including the 2.3.0 guarantee that a queue never unlinks its segment when destroyed. The installed CMake package requires this version through `find_dependency`, so an older slick-queue fails at configure time
+- slick-queue 2.5.0 or newer. The string ring uses its `items_per_slot` constructor, and multi-process logging relies on its shared-memory support, including the 2.3.0 guarantee that a queue never unlinks its segment when destroyed. The installed CMake package requires 2.5.0 through `find_dependency`, so an older slick-queue fails at configure time
 - An internet connection to download the slick-queue header when it is not already installed
 
 ## Installation

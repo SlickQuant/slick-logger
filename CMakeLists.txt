@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.20)
 
 project(slick-logger
-    VERSION 2.4.0
+    VERSION 2.4.1
     LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
@@ -24,10 +24,11 @@ option(BUILD_SLICK_LOGGER_COLLECTOR "Build the standalone slick_log_collector ex
 option(BUILD_SLICK_LOGGER_DECODER "Build slick_log_decode, which renders EncodedFileSink files as text" OFF)
 option(BUILD_SLICK_LOGGER_BENCHMARKS "Build performance benchmarks" OFF)
 
-# 2.3.0 or newer is required: the string ring is built with the items_per_slot
-# constructor (2.1.0), and Logger::shutdown() relies on a queue never unlinking
-# its shared-memory segment on destruction (2.3.0).
-find_package(slick-queue 2.3.0 CONFIG QUIET)
+# Requires 2.5.0 even though the header's own floor is 2.3.0: the string ring is
+# built with the items_per_slot constructor (2.1.0), and Logger::shutdown()
+# relies on a queue never unlinking its shared-memory segment on destruction
+# (2.3.0).
+find_package(slick-queue 2.5.0 CONFIG QUIET)
 
 if (NOT slick-queue_FOUND)
     message(STATUS "Fetching slick-queue...")
@@ -38,7 +39,7 @@ if (NOT slick-queue_FOUND)
     FetchContent_Declare(
         slick-queue
         GIT_REPOSITORY https://github.com/SlickQuant/slick-queue.git
-        GIT_TAG v2.3.0
+        GIT_TAG v2.5.0
     )
     FetchContent_MakeAvailable(slick-queue)
 else()
